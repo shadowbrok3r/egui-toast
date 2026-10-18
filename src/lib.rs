@@ -108,7 +108,7 @@ pub struct Toasts {
 impl Default for Toasts {
     fn default() -> Self {
         Self {
-            id: Id::new("__toasts"),
+            id: Id::unique("__toasts"),
             align: Align2::LEFT_TOP,
             offset: Pos2::new(10.0, 10.0),
             direction: Direction::TopDown,
@@ -314,9 +314,10 @@ fn progress_bar(ui: &mut Ui, response: &Response, toast: &Toast) {
 
 pub fn __run_test_ui(mut add_contents: impl FnMut(&mut Ui)) {
     let ctx = Context::default();
-    let _ = ctx.run_ui(Default::default(), |ui| {
+    let output = ctx.run_ui(Default::default(), |ui| {
         egui::CentralPanel::default().show(ui, |ui| {
             add_contents(ui);
         });
     });
+    output.drop_without_applying_deltas();
 }
